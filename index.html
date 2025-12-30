@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examify - NISHAN SESSION | AKU XII Biology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Rajdhani', sans-serif; 
+            background-color: #030712; 
+            background-image: 
+                radial-gradient(circle at 50% 0%, #064e3b 0%, transparent 60%),
+                linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .cyber-font { font-family: 'Orbitron', sans-serif; }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 6rem;
+            font-family: 'Orbitron', sans-serif;
+            color: rgba(16, 185, 129, 0.03);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5rem;
+        }
+
+        /* Tech Card Styling */
+        .tech-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, #10b981, transparent);
+        }
+
+        /* Inputs */
+        .tech-input {
+            background: rgba(2, 6, 23, 0.8);
+            border: 1px solid #064e3b;
+            color: #34d399;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .tech-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+            outline: none;
+        }
+        .tech-input::placeholder { color: #475569; font-family: 'Rajdhani', sans-serif; letter-spacing: 0; }
+
+        /* Buttons */
+        .tech-btn {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            border: 1px solid #34d399;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(5, 150, 105, 0.4);
+        }
+        .tech-btn:hover {
+            box-shadow: 0 0 30px rgba(52, 211, 153, 0.6);
+            transform: translateY(-2px);
+        }
+        .tech-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg) translate(-100%, -100%);
+            transition: transform 0.6s;
+        }
+        .tech-btn:hover::after {
+            transform: rotate(45deg) translate(100%, 100%);
+        }
+
+        /* Radio Options */
+        .tech-option {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid #14532d;
+            transition: all 0.2s;
+        }
+        .tech-option:hover {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        .tech-option input:checked + span {
+            color: #34d399;
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+        .tech-option-selected {
+            background: rgba(16, 185, 129, 0.15) !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2) inset;
+        }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        
+        .glow-text { text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #064e3b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="flex flex-col relative">
+
+    <!-- Watermark -->
+    <div class="watermark">Examify - NISHAN 1.0</div>
+
+    <!-- Header -->
+    <header class="border-b border-green-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl md:text-3xl font-bold tracking-wider text-green-400 glow-text">
+                    Examify - NISHAN SESSION 
+                </h1>
+                <p class="text-green-700 text-xs md:text-sm tracking-[0.2em] uppercase">AKU XII Biology - Homeostasis (High Yield)</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="flex items-center space-x-2">
+                    <div class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-xs text-green-500 font-mono">ONLINE</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12 max-w-4xl flex-grow z-10 relative">
+        
+        <!-- View 1: Registration -->
+        <div id="view-register" class="tech-card rounded-none rounded-br-3xl rounded-tl-3xl p-8 fade-in">
+            <div class="flex items-center justify-between mb-8 border-b border-gray-800 pb-4">
+                <div>
+                    <h2 class="text-3xl text-white mb-1">Student Registration</h2>
+                    <p class="text-green-600 font-mono text-sm">Please enter your details to start the assessment.</p>
+                </div>
+                <div class="text-green-500 opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+            </div>
+
+            <form id="form-register" class="space-y-6">
+                <div class="group">
+                    <label class="block text-green-500 text-xs font-bold mb-2 uppercase tracking-widest">Full Name</label>
+                    <input type="text" id="input-name" required placeholder="Enter your name" class="tech-input w-full px-4 py-4 rounded-sm">
+                </div>
+                <div class="group">
+                    <label class="block text-green-500 text-xs font-bold mb-2 uppercase tracking-widest">Email Address</label>
+                    <input type="email" id="input-email" required placeholder="Enter your email" class="tech-input w-full px-4 py-4 rounded-sm">
+                </div>
+                <div class="group">
+                    <label class="block text-green-500 text-xs font-bold mb-2 uppercase tracking-widest">WhatsApp Number</label>
+                    <input type="tel" id="input-whatsapp" required placeholder="03001234567" class="tech-input w-full px-4 py-4 rounded-sm">
+                </div>
+                <div class="pt-4">
+                    <button type="submit" class="tech-btn w-full py-5 rounded-sm flex items-center justify-center gap-3 text-lg">
+                        <span>Start Assessment</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- View 2: Quiz -->
+        <div id="view-quiz" class="hidden space-y-6 fade-in">
+            <!-- HUD -->
+            <div class="bg-black/40 border border-green-900/50 p-4 rounded-sm flex justify-between items-center sticky top-20 z-20 backdrop-blur-sm shadow-xl">
+                <div class="flex items-center gap-4">
+                    <div class="h-10 w-10 bg-green-900/30 rounded flex items-center justify-center border border-green-500/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-green-600 uppercase tracking-widest">Student</p>
+                        <p class="font-bold text-white text-lg font-mono tracking-wide" id="display-name">User</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-[10px] text-green-600 uppercase tracking-widest">Progress</p>
+                    <div class="flex items-baseline justify-end gap-1">
+                        <span class="font-bold text-green-400 text-2xl font-mono" id="progress-count">0</span>
+                        <span class="text-gray-500 font-mono">/ 30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="questions-container" class="space-y-8">
+                <!-- Questions injected here -->
+            </div>
+
+            <button onclick="submitQuiz()" class="tech-btn w-full py-5 rounded-sm flex items-center justify-center gap-2 text-lg border-green-500 shadow-green-900/20">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Submit Quiz
+            </button>
+        </div>
+
+        <!-- View 3: Result -->
+        <div id="view-result" class="hidden space-y-8 fade-in">
+            <div class="tech-card rounded-none p-0 overflow-hidden border-green-500 border-2">
+                <div id="result-header" class="bg-gradient-to-r from-green-900 to-slate-900 p-10 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-20"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="inline-block p-4 rounded-full border-2 border-white/20 mb-6 bg-white/5 backdrop-blur-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" class="text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-white mb-2 tracking-tight">Assessment Complete</h2>
+                        <p class="text-xl text-green-300 font-mono" id="result-message">Analyzing Performance...</p>
+                    </div>
+                </div>
+                
+                <div class="p-8 text-center bg-black/50">
+                    <div class="grid grid-cols-2 gap-4 mb-8 max-w-lg mx-auto border border-gray-800 p-4 rounded bg-gray-900/50">
+                        <div class="text-center">
+                            <p class="text-xs text-gray-500 uppercase">Your Score</p>
+                            <p class="text-3xl font-bold font-mono text-green-400 glow-text" id="score-display">0</p>
+                        </div>
+                        <div class="text-center border-l border-gray-800">
+                            <p class="text-xs text-gray-500 uppercase">Total Marks</p>
+                            <p class="text-3xl font-mono text-white">30</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="sendToWhatsApp()" class="tech-btn w-full py-5 rounded flex items-center justify-center gap-3 text-lg border-green-500 animate-pulse hover:animate-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Send Result on WhatsApp
+                    </button>
+                    <p class="text-[10px] text-gray-600 mt-3 font-mono">This will open WhatsApp to send your score to Admin.</p>
+                </div>
+            </div>
+
+            <!-- Answer Key -->
+            <div class="tech-card p-6 rounded-sm">
+                <h3 class="text-xl font-bold mb-6 text-white border-b border-gray-700 pb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    Detailed Answer Key
+                </h3>
+                <div id="review-container" class="space-y-4">
+                    <!-- Review items -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-900 bg-black py-8 mt-12 text-center z-10 relative">
+        <p class="text-gray-600 font-mono text-xs">© 2026 Examify - NISHAN SESSION. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data: 30 High Yield AKU-EB Style MCQs for Biology (Homeostasis)
+        const questions = [
+            { id: 1, question: "Which of the following scenarios best illustrates the concept of homeostasis?", options: ["A bacteria forming a spore in harsh conditions", "A snake basking in the sun to raise its temperature", "The human body shivering to generate heat when core temperature drops", "A plant shedding leaves in autumn"], answer: "The human body shivering to generate heat when core temperature drops" },
+            { id: 2, question: "The primary biological significance of homeostasis is to ensure that:", options: ["Energy consumption is minimized", "Enzymatic reactions proceed at an optimal rate", "Organisms can reproduce asexually", "External environmental changes are completely ignored"], answer: "Enzymatic reactions proceed at an optimal rate" },
+            { id: 3, question: "In a homeostatic control system, which component compares the input from the receptor with the set point?", options: ["Receptor", "Control Center", "Effector", "Feedback Loop"], answer: "Control Center" },
+            { id: 4, question: "During childbirth, the release of oxytocin causes uterine contractions, which stimulate more oxytocin release. This is an example of:", options: ["Negative feedback", "Positive feedback", "Thermoregulation", "Osmoregulation"], answer: "Positive feedback" },
+            { id: 5, question: "Which of the following processes is regulated by a negative feedback mechanism?", options: ["Blood clotting cascade", "Milk ejection during lactation", "Regulation of blood glucose levels", "Fruit ripening"], answer: "Regulation of blood glucose levels" },
+            { id: 6, question: "A system in which the response of the effector opposes or reverses the original stimulus is known as:", options: ["Feedforward mechanism", "Positive feedback", "Negative feedback", "Adaptive response"], answer: "Negative feedback" },
+            { id: 7, question: "Two solutions are separated by a semi-permeable membrane. Solution A has a water potential of -500 kPa and Solution B has -800 kPa. Water will move:", options: ["From A to B", "From B to A", "Equally in both directions", "No net movement"], answer: "From A to B" },
+            { id: 8, question: "If a plant cell is placed in a solution and its cytoplasm shrinks away from the cell wall, the solution is described as:", options: ["Hypotonic", "Isotonic", "Hypertonic", "Saturated"], answer: "Hypertonic" },
+            { id: 9, question: "Which equation correctly represents the water potential of a plant cell?", options: ["Ψw = Ψs - Ψp", "Ψw = Ψs + Ψp", "Ψw = Ψp / Ψs", "Ψw = Ψs x Ψp"], answer: "Ψw = Ψs + Ψp" },
+            { id: 10, question: "The component of water potential that is always negative (or zero in pure water) is:", options: ["Pressure potential", "Solute potential", "Turgor potential", "Wall pressure"], answer: "Solute potential" },
+            { id: 11, question: "A student observes a plant with stomata restricted to the upper epidermis of its leaves. This plant is likely classified as a:", options: ["Xerophyte", "Mesophyte", "Hydrophyte", "Halophyte"], answer: "Hydrophyte" },
+            { id: 12, question: "Which adaptation would you expect to find in a xerophyte like *Opuntia* (Cactus)?", options: ["Large, broad leaves", "Stomata on the upper surface only", "Thick, waxy cuticle and sunken stomata", "Aerenchyma tissues"], answer: "Thick, waxy cuticle and sunken stomata" },
+            { id: 13, question: "Halophytes, such as mangroves, survive in high salinity environments by:", options: ["Actively transporting salts out through salt glands", "Increasing transpiration rates", "Closing stomata permanently", "Absorbing water through aerial roots only"], answer: "Actively transporting salts out through salt glands" },
+            { id: 14, question: "In mesophytes, what is the primary mechanism for water conservation during dry spells?", options: ["Shedding of leaves", "Closing of stomata", "Developing deep taproots", "Increasing solute potential"], answer: "Closing of stomata" },
+            { id: 15, question: "Which of the following helps maintaining turgor pressure in a plant cell?", options: ["Lysosome", "Vacuole", "Ribosome", "Mitochondria"], answer: "Vacuole" },
+            { id: 16, question: "A freshwater fish is hypertonic to its environment. To maintain homeostasis, it must:", options: ["Drink large amounts of water", "Excrete large volumes of dilute urine", "Actively excrete salts across gills", "Retain urea in blood"], answer: "Excrete large volumes of dilute urine" },
+            { id: 17, question: "Marine bony fishes face the problem of dehydration because sea water is:", options: ["Hypotonic to their body fluids", "Isotonic to their body fluids", "Hypertonic to their body fluids", "Equilibrated with their body fluids"], answer: "Hypertonic to their body fluids" },
+            { id: 18, question: "How do marine bony fishes compensate for water loss?", options: ["By excreting dilute urine", "By drinking sea water and actively excreting salts", "By absorbing water through their skin", "By converting ammonia to uric acid"], answer: "By drinking sea water and actively excreting salts" },
+            { id: 19, question: "Cartilaginous fishes (Sharks/Rays) maintain osmotic balance by retaining high concentrations of:", options: ["Sodium chloride", "Urea and TMAO", "Glucose", "Ammonia"], answer: "Urea and TMAO" },
+            { id: 20, question: "An animal that allows its internal osmotic concentration to change with the environment is called an:", options: ["Osmoregulator", "Osmoconformer", "Endotherm", "Homeotherm"], answer: "Osmoconformer" },
+            { id: 21, question: "Which nitrogenous waste product requires the least amount of water for excretion, making it ideal for terrestrial insects and birds?", options: ["Ammonia", "Urea", "Uric acid", "Creatinine"], answer: "Uric acid" },
+            { id: 22, question: "The ability of certain organisms (like Tardigrades) to survive in a dormant state during extreme dehydration is called:", options: ["Anhydrobiosis", "Guttation", "Transpiration", "Active transport"], answer: "Anhydrobiosis" },
+            { id: 23, question: "Terrestrial arthropods prevent water loss mainly through their:", options: ["Mucous glands", "Chitinous exoskeleton", "Malpighian tubules", "Nephridia"], answer: "Chitinous exoskeleton" },
+            { id: 24, question: "Contractile vacuoles are the osmoregulatory organelles found in:", options: ["Marine invertebrates", "Freshwater protozoans (e.g., Amoeba)", "Terrestrial insects", "Mammals"], answer: "Freshwater protozoans (e.g., Amoeba)" },
+            { id: 25, question: "If a red blood cell is placed in pure water, haemolysis occurs because:", options: ["Water leaves the cell", "Solutes enter the cell", "Water enters the cell causing it to burst", "The cell membrane dissolves"], answer: "Water enters the cell causing it to burst" },
+            { id: 26, question: "Which of the following is NOT a component of a physical control system (like an incubator)?", options: ["Sensor (Thermometer)", "Control Center (Thermostat)", "Effector (Heater)", "Stimulus (Electricity)"], answer: "Stimulus (Electricity)" },
+            { id: 27, question: "Critical Thinking: Why is Ammonia excretion restricted primarily to aquatic animals?", options: ["It is highly toxic and requires large volumes of water to dilute", "It is insoluble in water", "It requires high energy to produce", "It cannot diffuse across membranes"], answer: "It is highly toxic and requires large volumes of water to dilute" },
+            { id: 28, question: "Identify the correct sequence of a negative feedback loop:", options: ["Stimulus → Effector → Control Center → Receptor", "Stimulus → Receptor → Control Center → Effector", "Receptor → Stimulus → Effector → Control Center", "Control Center → Receptor → Stimulus → Effector"], answer: "Stimulus → Receptor → Control Center → Effector" },
+            { id: 29, question: "In plants, 'Solute Potential' (Ψs) is always:", options: ["Positive", "Negative", "Zero", "Variable depending on pressure"], answer: "Negative" },
+            { id: 30, question: "A marine invertebrate (like a jelly fish) placed in sea water is likely to be:", options: ["Isotonic to the surroundings", "Hypotonic to the surroundings", "Hypertonic to the surroundings", "Dehydrated instantly"], answer: "Isotonic to the surroundings" }
+        ];
+
+        // State Variables
+        let userDetails = { name: '', email: '', whatsapp: '' };
+        let userAnswers = {};
+        let finalScore = 0;
+
+        // View Switching
+        function showView(viewId) {
+            ['view-register', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // 1. Handle Registration
+        document.getElementById('form-register').addEventListener('submit', function(e) {
+            e.preventDefault();
+            userDetails.name = document.getElementById('input-name').value;
+            userDetails.email = document.getElementById('input-email').value;
+            userDetails.whatsapp = document.getElementById('input-whatsapp').value;
+
+            document.getElementById('display-name').textContent = userDetails.name.toUpperCase();
+            
+            renderQuestions();
+            showView('view-quiz');
+        });
+
+        // 2. Render Questions
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = "tech-card p-6 rounded-sm hover:border-green-500 transition-all duration-300";
+                questionDiv.innerHTML = `
+                    <h3 class="text-lg md:text-xl font-semibold text-white mb-6 leading-relaxed">
+                        <span class="text-green-400 font-mono text-sm mr-2 border border-green-500/30 px-2 py-1 rounded bg-green-500/10">${q.id}.</span> ${q.question}
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-group" id="q-${q.id}">
+                        ${q.options.map(option => `
+                            <label class="tech-option flex items-center p-4 rounded cursor-pointer relative overflow-hidden group">
+                                <input type="radio" name="question-${q.id}" value="${option}" onchange="selectOption(${q.id}, '${option.replace(/'/g, "\\'")}')" class="w-5 h-5 accent-green-400 opacity-0 absolute">
+                                <div class="w-5 h-5 border border-green-500 rounded-full flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full opacity-0 transition-opacity" data-radio-dot></div>
+                                </div>
+                                <span class="text-gray-300 group-hover:text-white transition-colors text-sm md:text-base font-medium">${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // 3. Handle Option Selection
+        window.selectOption = function(id, option) {
+            userAnswers[id] = option;
+            document.getElementById('progress-count').textContent = Object.keys(userAnswers).length.toString().padStart(2, '0');
+            
+            // UI Logic for Tech Theme Selection
+            const container = document.getElementById(`q-${id}`);
+            const labels = container.querySelectorAll('label');
+            labels.forEach(label => {
+                const radio = label.querySelector('input');
+                const dot = label.querySelector('[data-radio-dot]');
+                
+                if (radio.value === option) {
+                    label.classList.add('tech-option-selected');
+                    dot.classList.remove('opacity-0');
+                    label.classList.remove('bg-transparent');
+                } else {
+                    label.classList.remove('tech-option-selected');
+                    dot.classList.add('opacity-0');
+                }
+            });
+        };
+
+        // 4. Submit Quiz
+        window.submitQuiz = function() {
+            if (Object.keys(userAnswers).length < questions.length) {
+                if (!confirm("You have not answered all questions. Do you really want to submit?")) return;
+            }
+
+            finalScore = 0;
+            questions.forEach(q => {
+                if (userAnswers[q.id] === q.answer) {
+                    finalScore++;
+                }
+            });
+
+            document.getElementById('score-display').textContent = finalScore.toString().padStart(2, '0');
+            
+            // Result Message Styling
+            const resultMessage = document.getElementById('result-message');
+            if (finalScore >= 15) { // 50% passing criteria
+                resultMessage.textContent = "Great job! You passed.";
+                resultMessage.className = "text-xl text-green-400 font-mono";
+            } else {
+                resultMessage.textContent = "You need more practice.";
+                resultMessage.className = "text-xl text-red-400 font-mono";
+            }
+
+            renderReview();
+            showView('view-result');
+        };
+
+        // 5. Render Review
+        function renderReview() {
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+
+            questions.forEach(q => {
+                const selected = userAnswers[q.id];
+                const isCorrect = selected === q.answer;
+                
+                const item = document.createElement('div');
+                item.className = `p-4 rounded border-l-4 ${isCorrect ? 'bg-green-900/10 border-green-500' : 'bg-red-900/10 border-red-500'} mb-3`;
+                item.innerHTML = `
+                    <div class="flex gap-4">
+                        <div class="mt-1 font-bold font-mono text-lg ${isCorrect ? 'text-green-500' : 'text-red-500'}">
+                            ${isCorrect ? '✓' : '✕'}
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-200 mb-2 text-sm">
+                                <span class="text-green-600 font-mono mr-1">${q.id}.</span> ${q.question}
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm font-mono">
+                                <p class="${isCorrect ? 'text-green-400' : 'text-red-400'}">
+                                    Your Answer: ${selected || 'Not Answered'}
+                                </p>
+                                ${!isCorrect ? `<p class="text-green-500">Correct Answer: ${q.answer}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // 6. WhatsApp Logic
+        window.sendToWhatsApp = function() {
+            const adminNumber = "923108447871"; 
+            const message = `*Examify - NISHAN SESSION Result*%0A%0A` +
+                            `*Student Name:* ${userDetails.name}%0A` +
+                            `*Email:* ${userDetails.email}%0A` +
+                            `*WhatsApp:* ${userDetails.whatsapp}%0A%0A` +
+                            `*Score Obtained:* ${finalScore} / 30%0A%0A` +
+                            `*Topic:* AKU XII Biology - Homeostasis (High Yield)`;
+            
+            const url = `https://wa.me/${adminNumber}?text=${message}`;
+            window.open(url, '_blank');
+        };
+
+    </script>
+</body>
+</html>
